@@ -43,7 +43,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: modele
-          path: modeles
+          path: .
+      - name: Vérifier la présence du modèle
+        run: ls -R modeles
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
