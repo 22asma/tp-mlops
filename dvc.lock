@@ -1,0 +1,25 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: src/preparer.py
+      hash: md5
+      md5: d4231c3b8f69efcaf1b75e20dfc68f13
+      size: 462
+    outs:
+    - path: data/vins.csv
+      hash: md5
+      md5: d170aaaaf3e11b40f4bc573f83142b9f
+      size: 12440
+  valider:
+    cmd: python src/valider.py data/vins.csv
+    deps:
+    - path: data/vins.csv
+      hash: md5
+      md5: d170aaaaf3e11b40f4bc573f83142b9f
+      size: 12440
+    - path: src/valider.py
+      hash: md5
+      md5: e43bd17bdf4df6a54c08d748054342ee
+      size: 1366
