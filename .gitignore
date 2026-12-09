@@ -4,3 +4,4 @@ mlartifacts/
 mlflow.db
 __pycache__/
 data/corrompu.csv
+data/production_*.csv
