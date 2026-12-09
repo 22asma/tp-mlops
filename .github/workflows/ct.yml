@@ -2,7 +2,7 @@ name: CI-CD-CT modele vins
 on:
   push:
     branches: [main]
-    paths: ["src/**", "api/**", "params.yaml", "dvc.yaml"]
+      paths: ["src/**", "api/**", "params.yaml", "dvc.yaml", "requirements.txt", "pytest.ini"]
   schedule:
     - cron: "0 3 * * 1"          # chaque lundi à 3 h (UTC)
   workflow_dispatch:              # bouton Run workflow
