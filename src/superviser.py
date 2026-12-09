@@ -1,4 +1,5 @@
 """Supervision de disponibilité : /health toutes les 10 s, alerte si le code n'est pas 200."""
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -11,8 +12,8 @@ while True:
     try:
         with urllib.request.urlopen(URL, timeout=3) as reponse:
             code = reponse.status
-    except (urllib.error.URLError, TimeoutError):
-        code = None   # API injoignable (conteneur arrêté, réseau...)
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
+        code = None   # API injoignable (conteneur arrêté, redémarrage, réseau...)
     heure = time.strftime("%H:%M:%S")
     if code == 200:
         if echecs:
